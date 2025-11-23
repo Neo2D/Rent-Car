@@ -1,0 +1,18 @@
+{
+  "/landing/page": "app/landing/page.js",
+  "/pago/page": "app/pago/page.js",
+  "/pago/procesar/page": "app/pago/procesar/page.js",
+  "/confirmacion/page": "app/confirmacion/page.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/catalogos/tipos-vehiculos/page": "app/catalogos/tipos-vehiculos/page.js",
+  "/catalogos/marcas/page": "app/catalogos/marcas/page.js",
+  "/catalogos/modelos/page": "app/catalogos/modelos/page.js",
+  "/catalogos/combustibles/page": "app/catalogos/combustibles/page.js",
+  "/vehiculos/page": "app/vehiculos/page.js",
+  "/clientes/page": "app/clientes/page.js",
+  "/empleados/page": "app/empleados/page.js",
+  "/inspecciones/page": "app/inspecciones/page.js",
+  "/rentas/page": "app/rentas/page.js"
+}

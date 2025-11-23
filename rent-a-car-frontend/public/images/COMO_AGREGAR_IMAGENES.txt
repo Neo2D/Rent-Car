@@ -1,0 +1,31 @@
+INSTRUCCIONES PARA AGREGAR LAS IMÁGENES
+========================================
+
+Las imágenes que proporcionaste deben ser guardadas en este directorio con estos nombres exactos:
+
+1. toyota-rav4.png
+   - La imagen del Toyota RAV4 azul oscuro que proporcionaste
+   - Debe ser un PNG con fondo transparente (solo el vehículo)
+
+2. audi-negro.png  
+   - La imagen del Audi negro deportivo que proporcionaste
+   - Debe ser un PNG con fondo transparente (solo el vehículo)
+
+CÓMO AGREGAR LAS IMÁGENES:
+--------------------------
+
+1. Descarga o guarda las imágenes PNG que proporcionaste
+2. Renómbralas exactamente como se indica arriba
+3. Colócalas en esta carpeta: /Users/josh/Desktop/Rent Car/rent-a-car-frontend/public/images/
+4. Verifica que los nombres sean exactamente:
+   - toyota-rav4.png (todo en minúsculas, con guión)
+   - audi-negro.png (todo en minúsculas, con guión)
+
+IMPORTANTE:
+-----------
+- Las imágenes DEBEN ser PNG con fondo transparente
+- Las imágenes DEBEN mostrar solo el vehículo, sin fondo
+- El formato es el correcto, solo necesitas colocar los archivos aquí
+
+Una vez agregadas, recarga la página del navegador y las imágenes se mostrarán correctamente.
+

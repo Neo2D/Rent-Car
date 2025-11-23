@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Tipos de Vehículos
+model TipoVehiculo {
+  id          Int      @id @default(autoincrement())
+  descripcion String   @unique
+  estado      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relaciones
+  vehiculos   Vehiculo[]
+
+  @@map("tipos_vehiculo")
+}
+
+// Tipos de Combustible
+model TipoCombustible {
+  id          Int      @id @default(autoincrement())
+  descripcion String   @unique
+  estado      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relaciones
+  vehiculos   Vehiculo[]
+
+  @@map("tipos_combustible")
+}
+
+// Marcas
+model Marca {
+  id          Int      @id @default(autoincrement())
+  descripcion String   @unique
+  estado      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relaciones
+  modelos     Modelo[]
+  vehiculos   Vehiculo[]
+
+  @@map("marcas")
+}
+
+// Modelos
+model Modelo {
+  id          Int      @id @default(autoincrement())
+  descripcion String
+  estado      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relaciones
+  marcaId     Int
+  marca       Marca    @relation(fields: [marcaId], references: [id])
+  vehiculos   Vehiculo[]
+
+  @@unique([descripcion, marcaId])
+  @@map("modelos")
+}
+
+// Empleados
+model Empleado {
+  id                Int      @id @default(autoincrement())
+  nombre            String
+  cedula            String   @unique
+  tandaLabor        String   // MATUTINA, VESPERTINA, NOCTURNA
+  porcientoComision Decimal  @default(0) @db.Decimal(5, 2)
+  fechaIngreso      DateTime
+  email             String?
+  telefono          String?
+  estado            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relaciones
+  usuario           Usuario?
+  rentas            Renta[]
+  inspecciones      Inspeccion[]
+
+  @@map("empleados")
+}
+
+// Clientes
+model Cliente {
+  id            Int      @id @default(autoincrement())
+  nombre        String
+  cedula        String   @unique
+  email         String   @unique
+  noTarjetaCR   String?
+  cvv           String?
+  limiteCredito Decimal  @default(0) @db.Decimal(10, 2)
+  tipoPersona   String   @default("FISICA") // FISICA, JURIDICA
+  telefono      String?
+  direccion     String?
+  estado        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relaciones
+  rentas        Renta[]
+  inspecciones  Inspeccion[]
+
+  @@map("clientes")
+}
+
+// Vehículos
+model Vehiculo {
+  id                Int      @id @default(autoincrement())
+  descripcion       String
+  noChasis          String   @unique
+  noMotor           String   @unique
+  noPlaca           String   @unique
+  montoPorDia       Decimal  @db.Decimal(8, 2) @default(0)
+  imagenUrl         String?  // URL o base64 de la imagen del vehículo
+  estado            Boolean  @default(true)
+  disponible        Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relaciones
+  tipoVehiculoId    Int
+  tipoVehiculo      TipoVehiculo    @relation(fields: [tipoVehiculoId], references: [id])
+  marcaId           Int
+  marca             Marca           @relation(fields: [marcaId], references: [id])
+  modeloId          Int
+  modelo            Modelo          @relation(fields: [modeloId], references: [id])
+  tipoCombustibleId Int
+  tipoCombustible   TipoCombustible @relation(fields: [tipoCombustibleId], references: [id])
+
+  rentas            Renta[]
+  inspecciones      Inspeccion[]
+
+  @@map("vehiculos")
+}
+
+// Usuarios
+model Usuario {
+  id         Int      @id @default(autoincrement())
+  googleId   String?  @unique
+  email      String   @unique
+  nombre     String
+  password   String?  // Para autenticación regular
+  avatar     String?
+  esAdmin    Boolean  @default(false)
+  estado     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relaciones
+  empleadoId Int?     @unique
+  empleado   Empleado? @relation(fields: [empleadoId], references: [id])
+
+  @@map("usuarios")
+}
+
+// Inspecciones
+model Inspeccion {
+  id                      Int      @id @default(autoincrement())
+  tieneRalladuras         Boolean  @default(false)
+  cantidadCombustible     String   // UN_CUARTO, MEDIO, TRES_CUARTOS, LLENO
+  tieneGomaRepuesto       Boolean  @default(true)
+  tieneGato               Boolean  @default(true)
+  tieneRoturasCristal     Boolean  @default(false)
+  estadoGomaDelanteraIzq  String   @default("BUENO") // EXCELENTE, BUENO, REGULAR, MALO
+  estadoGomaDelanteraDer  String   @default("BUENO")
+  estadoGomaTraseraIzq    String   @default("BUENO")
+  estadoGomaTraseraDer    String   @default("BUENO")
+  observaciones           String?
+  tieneMultasActivas      Boolean  @default(false)
+  tipoMultas              String?  // Descripción de las multas
+  danosVehiculo           String?  // Descripción de daños (choques, abolladuras, etc.)
+  estado                  Boolean  @default(true)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  // Relaciones
+  vehiculoId              Int
+  vehiculo                Vehiculo @relation(fields: [vehiculoId], references: [id])
+  clienteId               Int
+  cliente                 Cliente  @relation(fields: [clienteId], references: [id])
+  empleadoId              Int
+  empleado                Empleado @relation(fields: [empleadoId], references: [id])
+
+  rentas                  Renta[]
+
+  @@map("inspecciones")
+}
+
+// Rentas
+model Renta {
+  id                      Int      @id @default(autoincrement())
+  noRenta                 String   @unique
+  fechaRenta              DateTime @default(now())
+  fechaDevolucionPrevista DateTime
+  fechaDevolucion         DateTime?
+  montoPorDia             Decimal  @db.Decimal(8, 2)
+  cantidadDias            Int
+  montoTotal              Decimal  @db.Decimal(10, 2)
+  diasRetraso             Int?     @default(0) // Días de retraso en la devolución
+  montoCargoTardanza      Decimal? @db.Decimal(10, 2) // Cargo total por tardanza
+  cargoPorDiaTardanza     Decimal? @db.Decimal(8, 2) // Cargo por día de retraso (por defecto = montoPorDia * 1.5)
+  estado                  String   @default("ACTIVA") // PENDIENTE, ACTIVA, DEVUELTO, CANCELADA
+  comentario              String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  // Relaciones
+  empleadoId              Int
+  empleado                Empleado @relation(fields: [empleadoId], references: [id])
+  vehiculoId              Int
+  vehiculo                Vehiculo @relation(fields: [vehiculoId], references: [id])
+  clienteId               Int
+  cliente                 Cliente  @relation(fields: [clienteId], references: [id])
+  inspeccionId            Int?
+  inspeccion              Inspeccion? @relation(fields: [inspeccionId], references: [id])
+
+  @@map("rentas")
+}
